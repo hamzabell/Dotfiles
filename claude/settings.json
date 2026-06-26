@@ -1,0 +1,20 @@
+{
+  "model": "opus[1m]",
+  "statusLine": {
+    "type": "command",
+    "command": "input=$(cat); used=$(echo \"$input\" | jq -r '.context_window.used_percentage // empty'); remaining=$(echo \"$input\" | jq -r '.context_window.remaining_percentage // empty'); in_tok=$(echo \"$input\" | jq -r '.context_window.total_input_tokens // 0'); out_tok=$(echo \"$input\" | jq -r '.context_window.total_output_tokens // 0'); flag=\"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/.ponytail-active\"; if [ -f \"$flag\" ]; then mode=$(head -n1 \"$flag\" | tr -d '[:space:]' | tr '[:lower:]' '[:upper:]'); badge=\"🟢 ${mode:-FULL}\"; else badge=\"🔴 OFF\"; fi; printf \"🎀 %s | Tokens: %s in / %s out\" \"$badge\" \"$in_tok\" \"$out_tok\"; [ -n \"$used\" ] && printf \" | Context: %s%% used, %s%% remaining\" \"$used\" \"$remaining\""
+  },
+  "enabledPlugins": {
+    "figma@claude-plugins-official": true,
+    "ponytail@ponytail": true
+  },
+  "extraKnownMarketplaces": {
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    }
+  },
+  "theme": "dark"
+}

@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(nginx -v)",
+      "Bash(sudo pacman *)",
+      "Read(//sys/devices/pci0000:00/0000:00:1f.0/PNP0C09:00/ACPI0003:00/power_supply/AC/**)",
+      "Bash(hyprctl monitors *)"
+    ]
+  }
+}
